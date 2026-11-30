@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17120e">
+<title>음악사 탐험대 · 서양 음악사 퀴즈</title>
+<meta name="description" content="여덟 시대의 선율을 따라 걷는 서양 음악사. 이야기와 퀴즈로 배우고, 명곡·악기 도감과 작곡가 도감을 모아 보세요.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317120e'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23d8a54a' font-family='serif'%3E%E6%A8%82%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ 홈 ============ -->
+<section class="screen on" id="scr-home">
+  <div class="hero">
+    <img class="hero-img" src="img/hero.webp" alt="촛불이 밝혀진 옛 연주회장에서 지휘자와 오케스트라가 연주하는 그림">
+    <div class="hero-veil"></div>
+    <div class="hero-inner">
+      <div class="seal" aria-hidden="true">樂</div>
+      <p class="kicker">서양 음악사 · 여덟 시대</p>
+      <h1 class="title">음악사 탐험대</h1>
+      <p class="lede">선율을 따라 걷는 서양 음악사<br>이야기와 퀴즈, 그리고 도감</p>
+      <div class="hero-actions">
+        <button class="btn gold big" id="btn-start">탐험 시작하기</button>
+        <button class="btn ghost" id="btn-home-book">명곡·악기 도감</button>
+      </div>
+      <div class="hero-mini">
+        <button class="hero-chip" id="btn-home-figures">👤 작곡가 도감</button>
+        <button class="hero-chip" id="btn-home-games">🎵 미니게임</button>
+      </div>
+      <div class="hero-stats" id="home-stats"></div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">아래로 내려 시대를 골라 보세요</div>
+  </div>
+
+  <div class="era-rail">
+    <div class="rail-head">
+      <h2>여덟 시대 한눈에</h2>
+      <button class="link" id="btn-home-map">지도로 보기 →</button>
+    </div>
+    <ol class="rail" id="rail"></ol>
+  </div>
+
+  <footer class="home-foot">
+    <p>서양 음악사의 흐름을 이야기와 퀴즈로 익히는 학습용 웹앱입니다.</p>
+    <button class="link" id="btn-settings">설정</button>
+  </footer>
+</section>
+
+<!-- ============ 지도 ============ -->
+<section class="screen" id="scr-map">
+  <header class="bar">
+    <button class="icon-btn" id="btn-map-home" aria-label="홈으로">←</button>
+    <div class="bar-title"><span>시대 지도</span><small id="map-progress">0 / 8 시대</small></div>
+    <div class="star-chip" aria-label="모은 별"><span class="star">★</span><b id="map-stars">0</b><span class="dim">/24</span></div>
+  </header>
+
+  <div class="mg-bar" id="mg-bar"></div>
+
+  <div class="map-area">
+    <div class="map-panel" id="map-panel">
+      <img src="img/parchment.webp" alt="오래된 악보 종이 질감의 배경" class="map-img">
+      <div class="map-route" id="map-route" aria-hidden="true"></div>
+      <div class="nodes" id="nodes"></div>
+      <div class="map-compass" aria-hidden="true">樂</div>
+    </div>
+    <aside class="map-side">
+      <h2 class="side-title">선율의 길을 따라</h2>
+      <p class="side-text">앞 시대의 퀴즈를 통과하면 다음 시대로 가는 문이 열려요. 별은 시대마다 세 개까지 모을 수 있습니다.</p>
+      <div class="side-book">
+        <div class="side-book-head"><span>명곡·악기 도감</span><b id="side-book-count">0 / 8</b></div>
+        <div class="mini-book" id="mini-book"></div>
+      </div>
+      <p class="side-note">시대를 통과하면 그 시대의 소장품과 작곡가 카드가 도감에 들어옵니다. 미니게임을 이기면 더 많은 카드가 열려요.</p>
+    </aside>
+  </div>
+
+  <!-- 시대 시트 -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-veil"></div>
+    <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-grip"></div>
+      <div class="sheet-top">
+        <span class="era-no" id="sheet-no">1시대</span>
+        <span class="era-years" id="sheet-years"></span>
+      </div>
+      <h2 id="sheet-title"></h2>
+      <p class="sheet-sum" id="sheet-sum"></p>
+      <p class="sheet-key-label">열쇠말</p>
+      <div class="chips" id="sheet-chips"></div>
+      <div class="sheet-state" id="sheet-state"></div>
+      <div class="sheet-actions">
+        <button class="btn gold" id="sheet-story">이야기 보기</button>
+        <button class="btn line" id="sheet-quiz">퀴즈 풀기</button>
+      </div>
+      <button class="sheet-close" id="sheet-close" aria-label="닫기">✕</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 이야기 ============ -->
+<section class="screen" id="scr-story">
+  <header class="bar">
+    <button class="icon-btn" id="story-back" aria-label="뒤로">←</button>
+    <div class="bar-title"><span id="story-era">이야기</span><small id="story-step">1 / 3</small></div>
+    <button class="icon-btn" id="story-sound" aria-label="이야기 읽어 주기" title="이야기 읽어 주기">🔊</button>
+  </header>
+  <div class="story-wrap">
+    <figure class="story-figure">
+      <img id="story-img" src="img/era1.webp" alt="시대를 그린 그림">
+      <div class="story-shade"></div>
+      <figcaption>
+        <p class="story-kicker" id="story-kicker"></p>
+        <h2 id="story-title"></h2>
+      </figcaption>
+    </figure>
+    <div class="story-copy">
+      <p id="story-text"></p>
+      <div class="story-dots" id="story-dots"></div>
+      <div class="story-treasure" id="story-treasure"></div>
+      <div class="story-actions">
+        <button class="btn line" id="story-next">다음 장면</button>
+        <button class="link" id="story-skip">이야기 건너뛰고 퀴즈로 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 퀴즈 ============ -->
+<section class="screen" id="scr-quiz">
+  <header class="bar">
+    <button class="icon-btn" id="btn-quiz-back" aria-label="지도로">←</button>
+    <div class="bar-title"><span id="quiz-era">시대</span><small id="quiz-step">1 / 5</small></div>
+    <div class="star-chip"><b id="quiz-stars">☆☆☆</b></div>
+  </header>
+  <div class="quiz-wrap">
+    <div class="quiz-track"><i id="quiz-bar"></i></div>
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-tag" id="q-tag">핵심 퀴즈</span>
+        <span class="q-count" id="q-count">1번 문제</span>
+      </div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="q-body" id="q-body"></div>
+    </div>
+    <div class="feedback" id="feedback" hidden aria-live="polite">
+      <div class="fb-mark" id="fb-mark"></div>
+      <div class="fb-inner">
+        <p class="fb-title" id="fb-title"></p>
+        <p class="fb-answer" id="fb-answer"></p>
+        <p class="fb-explain" id="fb-explain"></p>
+      </div>
+      <button class="btn gold wide" id="btn-next">다음 문제</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 결과 ============ -->
+<section class="screen" id="scr-result">
+  <div class="result-wrap">
+    <p class="result-kicker">시대 탐험 완료</p>
+    <h2 class="result-title" id="result-era"></h2>
+    <div class="big-stars" id="big-stars" aria-label="별점"></div>
+    <p class="result-line" id="result-line"></p>
+
+    <div class="reward" id="reward">
+      <div class="reward-glow"></div>
+      <div class="reward-art" id="reward-art"></div>
+      <div class="reward-copy">
+        <p class="reward-label">도감에 들어온 소장품</p>
+        <h3 id="reward-name"></h3>
+        <p id="reward-desc"></p>
+      </div>
+    </div>
+
+    <div class="result-fig" id="result-fig" hidden></div>
+
+    <div class="result-actions">
+      <button class="btn gold" id="btn-next-era">다음 시대로</button>
+      <button class="btn line" id="btn-retry">다시 풀기</button>
+      <button class="btn ghost" id="btn-result-map">지도로</button>
+    </div>
+    <p class="result-note" id="result-note"></p>
+  </div>
+</section>
+
+<!-- ============ 명곡·악기 도감 ============ -->
+<section class="screen" id="scr-book">
+  <header class="bar">
+    <button class="icon-btn" id="btn-book-back" aria-label="뒤로">←</button>
+    <div class="bar-title"><span>명곡·악기 도감</span><small id="book-count">0 / 8</small></div>
+    <div class="star-chip"><span class="star">★</span><b id="book-stars">0</b><span class="dim">/24</span></div>
+  </header>
+  <div class="book-wrap">
+    <div class="tabs">
+      <button class="tab on" data-go="book">🏺 명곡·악기 도감</button>
+      <button class="tab" data-go="figures">👤 작곡가 도감</button>
+    </div>
+    <p class="book-intro">시대를 통과할 때마다 그 시대를 대표하는 명곡이나 악기가 도감에 들어옵니다. 카드를 누르면 감상 안내를 볼 수 있어요.</p>
+    <div class="book-grid" id="book-grid"></div>
+    <div class="bdetail" id="bdetail" hidden></div>
+  </div>
+</section>
+
+<!-- ============ 작곡가 도감 ============ -->
+<section class="screen" id="scr-figures">
+  <header class="bar">
+    <button class="icon-btn" id="btn-fig-back" aria-label="뒤로">←</button>
+    <div class="bar-title"><span>작곡가 도감</span><small id="fig-count">0 / 24</small></div>
+    <div class="star-chip"><span>🎵</span><b id="fig-games">0</b><span class="dim">/9</span></div>
+  </header>
+  <div class="book-wrap">
+    <div class="tabs">
+      <button class="tab" data-go="book">🏺 명곡·악기 도감</button>
+      <button class="tab on" data-go="figures">👤 작곡가 도감</button>
+    </div>
+    <p class="book-intro">시대를 통과하면 그 시대의 대표 작곡가 카드가 열립니다. 미니게임을 이기면 더 많은 카드가 도감에 들어와요.</p>
+    <div class="fig-strip" id="fig-game-strip"></div>
+    <div class="fig-grid" id="fig-grid"></div>
+  </div>
+</section>
+
+<!-- ============ 미니게임 ============ -->
+<section class="screen" id="scr-play">
+  <header class="bar">
+    <button class="icon-btn" id="btn-play-back" aria-label="나가기">←</button>
+    <div class="bar-title"><span id="play-title">미니게임</span><small id="play-sub"></small></div>
+    <div class="star-chip"><span>🎵</span><b id="play-stars">0</b><span class="dim">/9</span></div>
+  </header>
+  <div class="play-wrap" id="play-wrap"></div>
+</section>
+
+<!-- 작곡가 카드 자세히 -->
+<div class="fsheet" id="figsheet" hidden>
+  <div class="fsheet-veil"></div>
+  <div class="fsheet-body" role="dialog" aria-modal="true" aria-labelledby="fs-name">
+    <button class="sheet-close" id="figsheet-close" aria-label="닫기">✕</button>
+    <div id="figsheet-inner"></div>
+  </div>
+</div>
+
+<!-- 설정 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-veil"></div>
+  <div class="modal-body" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <h2 id="settings-title">설정</h2>
+    <label class="switch-row">
+      <span>효과음과 선율</span>
+      <input type="checkbox" id="opt-sound">
+      <i></i>
+    </label>
+    <label class="switch-row">
+      <span>이야기 읽어 주기</span>
+      <input type="checkbox" id="opt-voice">
+      <i></i>
+    </label>
+    <p class="modal-note">효과음과 대표 선율은 기기 안에서 직접 만든 소리입니다. 휴대폰에서 소리가 나지 않으면 음량과 무음 모드를 확인해 주세요. 이야기 읽어 주기는 기기의 한국어 음성을 사용합니다.</p>
+    <button class="btn line wide" id="btn-reset">학습 기록 처음부터</button>
+    <button class="btn gold wide" id="btn-modal-close">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:2rem;text-align:center">이 앱은 자바스크립트가 필요합니다.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/people.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
