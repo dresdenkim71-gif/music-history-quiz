@@ -175,7 +175,7 @@ h1,h2,h3,p,ol,ul,figure,figcaption{margin:0}
 .foot-note p{line-height:1.8}
 
 /* 홈 하단 — 만든 사람 · 더 많은 이야기(SNS 링크). 새 링크는 sns-chip 한 개만 더하면 된다 */
-.foot-more{flex:1 1 360px;min-width:0;max-width:520px}
+.foot-more{flex:1 1 360px;min-width:0;max-width:640px}
 .foot-kicker{
   font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold-deep);
   text-transform:uppercase;
