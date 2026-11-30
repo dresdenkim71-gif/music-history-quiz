@@ -50,10 +50,23 @@ music-history-quiz/
 ├── js/people.js                    작곡가 24인·미니게임 정의·선율 모티프·연대기 세트
 ├── js/audio.js                     Web Audio 합성(효과음·선율)
 ├── js/games.js                     미니게임 3종
-└── js/app.js                       화면 전환·진행도·퀴즈 엔진·도감
+├── js/app.js                       화면 전환·진행도·퀴즈 엔진·도감
+├── js/pwa.js                       서비스 워커 등록·홈 화면 설치 안내
+├── manifest.webmanifest            앱 이름·아이콘·standalone 설정
+├── sw.js                           서비스 워커(오프라인 캐시)
+└── icons/                          홈 화면 아이콘(192/512·maskable·apple-touch)
 ```
 
 작업 폴더(`work/music-history-quiz`)에는 `tools/build_standalone.py`와 위 파일들을 모두 인라인한 단일 HTML(`music-history-quiz-standalone.html`, 약 3MB)이 따로 있습니다. 내용을 고친 뒤 단일 HTML이 필요하면 `python3 tools/build_standalone.py`로 다시 만드세요.
+
+## 스마트폰 홈 화면에 앱으로 설치(PWA)
+
+안드로이드 크롬(또는 삼성 인터넷)에서 주소를 연 뒤 **메뉴 ⋮ → 앱 설치(또는 '홈 화면에 추가')** 를 누르면 주소창 없이 앱처럼 열립니다. 홈 화면 맨 아래에 뜨는 설치 안내 막대의 **설치** 버튼을 눌러도 됩니다. 카카오톡으로 받은 링크는 인앱 브라우저라 설치가 안 되므로, 오른쪽 위 ⋮ → '다른 브라우저로 열기'로 크롬에서 열어 주세요.
+
+- 설치 조건: `manifest.webmanifest`(이름·192/512 아이콘·standalone) + `sw.js`(fetch 핸들러) + HTTPS. GitHub Pages가 HTTPS를 제공합니다.
+- 오프라인에서도 열립니다. 첫 방문 때 화면·글꼴·그림·아이콘을 캐시에 담아 둡니다.
+- **새로 배포할 때**: `sw.js`의 `VERSION` 값을 올리세요(`mhq-날짜-번호`). 예전 캐시는 자동으로 지워집니다. 화면(HTML)은 네트워크 우선이라 새 배포가 바로 반영됩니다.
+- 아이콘을 다시 만들려면 `work/pwa-tools/make_icons.py`를 실행하세요(금빛 樂 인장, og-cover의 인장과 같은 표식).
 
 ## 배포하기
 

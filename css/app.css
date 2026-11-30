@@ -786,3 +786,50 @@ h1,h2,h3,p,ol,ul,figure,figcaption{margin:0}
   .n-star{font-size:9px}
   .node .n-dot{width:46px;height:46px;font-size:17px}
 }
+
+/* ============================================================
+   PWA — 홈 화면에 앱으로 설치 안내 (js/pwa.js)
+   ============================================================ */
+.pwa-bar{
+  position:fixed;left:50%;bottom:calc(14px + var(--sab));z-index:90;
+  width:min(720px,calc(100% - 24px));
+  transform:translate(-50%,140%);opacity:0;pointer-events:none;
+  transition:transform .38s cubic-bezier(.2,.85,.2,1),opacity .3s ease;
+}
+.pwa-bar.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.pwa-bar-in{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 10px 10px 12px;border-radius:18px;
+  background:rgba(26,18,11,.94);color:#f6ecd6;
+  border:1px solid rgba(226,192,120,.26);
+  box-shadow:0 18px 42px -20px rgba(0,0,0,.85);
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+}
+.pwa-ico{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(226,192,120,.55);color:var(--gold-2);
+  font-family:var(--font-serif);font-size:16px;line-height:1;
+  background:rgba(226,192,120,.06);
+}
+.pwa-txt{
+  flex:1 1 auto;min-width:0;margin:0;
+  font-size:12.5px;line-height:1.5;letter-spacing:-.01em;
+  color:rgba(248,237,214,.88);
+}
+.pwa-txt b{color:#fff4dc;font-weight:700;font-size:1.1em;line-height:1;vertical-align:-.02em}
+#pwa-install{
+  flex:none;font-size:13px;font-weight:700;padding:.62em 1.05em;
+  background:linear-gradient(180deg,#e8c983,#c9a24f 55%,#b58c3b);color:#241806;
+  border-radius:999px;box-shadow:0 10px 22px -12px rgba(150,112,42,.95),inset 0 1px 0 rgba(255,255,255,.45);
+}
+#pwa-install[hidden]{display:none}
+.pwa-close{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;
+  color:rgba(246,236,214,.55);
+}
+.pwa-close:hover{background:rgba(255,255,255,.08);color:#fff}
+.pwa-bar.guide .pwa-txt{font-size:12px}
+body.has-pwa-bar .toast{bottom:calc(86px + var(--sab))}
+body.has-pwa-bar .home-foot{padding-bottom:calc(112px + var(--sab))}

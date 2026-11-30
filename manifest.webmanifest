@@ -1,0 +1,43 @@
+{
+  "id": "/music-history-quiz/",
+  "name": "음악사 탐험대",
+  "short_name": "음악사 탐험대",
+  "description": "선율을 따라 걷는 서양 음악사 — 여덟 시대 이야기와 40문항 퀴즈, 명곡·악기 도감, 작곡가 도감, 미니게임 3종.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#17120e",
+  "background_color": "#17120e",
+  "categories": ["education", "music", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

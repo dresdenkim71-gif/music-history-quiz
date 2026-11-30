@@ -8,6 +8,16 @@
 <meta name="description" content="여덟 시대의 선율을 따라 걷는 서양 음악사. 이야기와 퀴즈로 배우고, 명곡·악기 도감과 작곡가 도감을 모아 보세요.">
 <link rel="canonical" href="https://dresdenkim71-gif.github.io/music-history-quiz/">
 
+<!-- 홈 화면에 앱으로 설치(PWA) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="음악사 탐험대">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+
 <!-- SNS 공유 미리보기 (카카오톡·페이스북·X 등) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="음악사 탐험대">
@@ -283,6 +293,16 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 홈 화면에 앱으로 설치 안내 (js/pwa.js) -->
+<div class="pwa-bar" id="pwa-bar" hidden>
+  <div class="pwa-bar-in">
+    <span class="pwa-ico" aria-hidden="true">樂</span>
+    <p class="pwa-txt" id="pwa-txt">홈 화면에 앱으로 설치해 두면 한 번에 열 수 있어요.</p>
+    <button id="pwa-install" type="button">설치</button>
+    <button class="pwa-close" id="pwa-close" type="button" aria-label="설치 안내 닫기">✕</button>
+  </div>
+</div>
+
 <noscript><p style="padding:2rem;text-align:center">이 앱은 자바스크립트가 필요합니다.</p></noscript>
 
 <script src="js/data.js"></script>
@@ -290,5 +310,6 @@
 <script src="js/audio.js"></script>
 <script src="js/games.js"></script>
 <script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
 </body>
 </html>
