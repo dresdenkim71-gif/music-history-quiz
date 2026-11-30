@@ -45,7 +45,7 @@ music-history-quiz/
 ├── index.html                      화면 뼈대(홈·지도·이야기·퀴즈·결과·도감·미니게임)
 ├── css/app.css                     디자인 시스템(색·타이포·레이아웃)
 ├── fonts/serif-400.woff2, serif-700.woff2  제목용 한글 명조(쓰인 글자만 남긴 서브셋)
-├── img/                            히어로·양피지 지도·시대별 그림 8장 (webp)
+├── img/                            히어로·양피지 지도·시대별 그림 8장 (webp), 공유 미리보기 og-cover.jpg
 ├── js/data.js                      시대 8개: 이야기·퀴즈 40문항·소장품
 ├── js/people.js                    작곡가 24인·미니게임 정의·선율 모티프·연대기 세트
 ├── js/audio.js                     Web Audio 합성(효과음·선율)
