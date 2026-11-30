@@ -5,7 +5,7 @@
      정적 자원은 캐시 우선 + 뒤에서 갱신(stale-while-revalidate)
    ============================================================ */
 
-const VERSION = 'mhq-2026-11-30-2';       // 배포할 때마다 이 값을 올린다
+const VERSION = 'mhq-2026-12-01-1';       // 배포할 때마다 이 값을 올린다
 const CACHE = `music-history-quiz-${VERSION}`;
 
 const PRECACHE = [
