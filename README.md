@@ -1,5 +1,7 @@
 # 음악사 탐험대 — 서양 음악사 퀴즈 웹앱
 
+**바로 접속: https://dresdenkim71-gif.github.io/music-history-quiz/**
+
 초5 한국사 퀴즈 사이트(`https://banhada-history.surge.sh/`)의 구조를 분석해, 같은 방식으로 서양 음악사를 공부하는 웹앱으로 만들었습니다.
 여덟 시대를 지도에서 따라가며 **이야기 → 퀴즈 → 도감**을 채우고, 미니게임으로 작곡가 카드를 더 모으는 구성입니다.
 
@@ -7,8 +9,8 @@
 
 | 방법 | 파일 |
 | --- | --- |
-| 파일 하나만 열기 (인터넷·서버 불필요) | `music-history-quiz-standalone.html` |
-| 정적 폴더로 열기 | `index.html` (같은 폴더의 `css/ js/ img/ fonts/` 필요) |
+| 인터넷에서 바로 | https://dresdenkim71-gif.github.io/music-history-quiz/ |
+| 정적 폴더로 열기 (로컬) | `index.html` (같은 폴더의 `css/ js/ img/ fonts/` 필요) |
 
 로컬에서 폴더 버전을 열려면:
 
@@ -18,7 +20,7 @@ python3 -m http.server 8000
 # 브라우저에서 http://localhost:8000
 ```
 
-`index.html`을 파일 탐색기에서 더블클릭해도 대부분 동작하지만, 브라우저에 따라 폰트·이미지 로딩이 제한될 수 있어 단일 HTML 버전을 함께 두었습니다.
+`index.html`을 파일 탐색기에서 더블클릭해도 대부분 동작하지만, 브라우저에 따라 폰트·이미지 로딩이 제한될 수 있습니다. 인터넷·서버 없이 한 파일로 열려면 작업 폴더(`work/music-history-quiz`)의 `music-history-quiz-standalone.html`을 쓰세요. 이 저장소는 GitHub Pages 배포용이라 `index.html`과 `css/ js/ img/ fonts/`만 들어 있습니다.
 
 ## 구성
 
@@ -48,16 +50,10 @@ music-history-quiz/
 ├── js/people.js                    작곡가 24인·미니게임 정의·선율 모티프·연대기 세트
 ├── js/audio.js                     Web Audio 합성(효과음·선율)
 ├── js/games.js                     미니게임 3종
-├── js/app.js                       화면 전환·진행도·퀴즈 엔진·도감
-├── tools/build_standalone.py       단일 HTML 빌드 스크립트
-└── music-history-quiz-standalone.html   위 파일들을 모두 인라인한 단일 파일(약 3MB)
+└── js/app.js                       화면 전환·진행도·퀴즈 엔진·도감
 ```
 
-내용을 고친 뒤에는 단일 HTML을 다시 만들어 주세요.
-
-```bash
-python3 tools/build_standalone.py
-```
+작업 폴더(`work/music-history-quiz`)에는 `tools/build_standalone.py`와 위 파일들을 모두 인라인한 단일 HTML(`music-history-quiz-standalone.html`, 약 3MB)이 따로 있습니다. 내용을 고친 뒤 단일 HTML이 필요하면 `python3 tools/build_standalone.py`로 다시 만드세요.
 
 ## 배포하기
 
@@ -68,14 +64,18 @@ python3 tools/build_standalone.py
 cd work/music-history-quiz
 surge . 음악사-탐험대.surge.sh
 
-# GitHub Pages (저장소를 만든 뒤)
-git init && git add . && git commit -m "음악사 탐험대"
-git remote add origin https://github.com/<사용자>/<저장소>.git
-git push -u origin main
-# 저장소 Settings → Pages → Branch: main / root
+# GitHub Pages — 이 저장소는 main 브랜치 루트에서 배포 중
+git push origin main
 ```
+
+GitHub Pages 설정: Settings → Pages → Source: Deploy from a branch / Branch: `main` / Folder: `/ (root)`.
+(저장소 이름이 `music-history-quiz`라 사이트 주소는 `https://dresdenkim71-gif.github.io/music-history-quiz/`입니다.)
 
 ## 참고
 
 - 그림은 이미지 생성 도구로 만든 일러스트이고, 선율은 저작권이 만료된 작품의 앞부분을 단순화해 Web Audio로 합성했습니다. 실제 음반 음원은 포함하지 않습니다.
 - 퀴즈·해설은 서양 음악사 통설을 바탕으로 작성했습니다. 연도·작품명은 초연 또는 출판 기준이며, 설명이 필요한 부분은 해설에 덧붙였습니다.
+
+---
+
+명재의 개인 저장소
