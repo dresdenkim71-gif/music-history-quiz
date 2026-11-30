@@ -107,14 +107,18 @@
       if (!deferredPrompt) { show('guide'); return; }
       var p = deferredPrompt;
       deferredPrompt = null;
-      p.prompt();
-      p.userChoice.then(function (choice) {
-        if (choice && choice.outcome === 'accepted') {
-          hide(false);
-        } else {
-          hide(true);
-        }
-      }).catch(function () { hide(true); });
+      try {
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            hide(false);
+          } else {
+            hide(true);
+          }
+        }).catch(function () { hide(true); });
+      } catch (err) {
+        show('guide');
+      }
     });
 
     closeBtn.addEventListener('click', function () { hide(true); });
