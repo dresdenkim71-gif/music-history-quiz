@@ -201,6 +201,8 @@ h1,h2,h3,p,ol,ul,figure,figcaption{margin:0}
 .sns-body small{font-size:10.5px;color:var(--muted);line-height:1.45;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sns-go{flex:0 0 auto;font-size:12px;color:var(--gold-deep);opacity:.6;transition:opacity .2s,transform .2s}
 .sns-chip:hover .sns-go{opacity:1;transform:translate(1px,-1px)}
+/* 칩이 여러 개 나란할 때 제목 줄이 가지런히 서도록 설명 한 줄 높이를 미리 잡아 둔다 */
+@media (min-width:700px){ .sns-body small{min-height:2.9em} }
 
 /* ============================================================
    상단 바
