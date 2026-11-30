@@ -180,9 +180,9 @@ h1,h2,h3,p,ol,ul,figure,figcaption{margin:0}
   font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold-deep);
   text-transform:uppercase;
 }
-.sns-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.sns-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .sns-chip{
-  position:relative;display:flex;align-items:center;gap:11px;min-height:58px;
+  position:relative;display:flex;align-items:center;gap:11px;min-height:58px;flex:1 1 190px;
   padding:10px 12px;border-radius:14px;text-decoration:none;color:var(--ink);
   background:rgba(255,255,255,.62);border:1px solid rgba(201,162,79,.34);
   box-shadow:0 12px 26px -24px rgba(30,20,8,.75);
@@ -783,7 +783,7 @@ h1,h2,h3,p,ol,ul,figure,figcaption{margin:0}
   .home-foot{gap:26px}
   .foot-note{max-width:none}
   .foot-more{flex:1 1 100%;max-width:none}
-  .sns-links{grid-template-columns:1fr}
+  .sns-chip{flex:1 1 100%}
   .hero-inner{padding-top:calc(70px + var(--sat))}
   .title{font-size:clamp(38px,11vw,52px)}
   .rail button{grid-template-columns:40px 1fr;gap:10px}
