@@ -186,9 +186,12 @@
   var CAP = 300;
 
   var PROVIDERS = [
-    {id:'polli',  name:'폴리',    role:'무료 · 키 없이',   needsKey:false},
-    {id:'gemini', name:'제미나이', role:'구글 키 필요',     needsKey:true},
-    {id:'groq',   name:'그록',     role:'그록 키 필요',     needsKey:true}
+    {id:'gemini', name:'제미나이', role:'분석·근거 담당', needsKey:true,
+     job:"당신은 회의실의 '분석·근거 담당'입니다. 숫자, 일정, 조건, 가격, 규정을 근거로 따져 답하세요. 확인된 것과 추정을 구분하고, 모르면 모른다고 쓰세요."},
+    {id:'groq',   name:'그록',     role:'검증·반대 담당', needsKey:true,
+     job:"당신은 회의실의 '검증·반대 담당'입니다. 앞선 제안의 허점, 빠뜨린 위험, 반대 근거를 먼저 짚으세요. 무조건 반대하지 말고 실제로 문제가 되는 것만 지적하세요."},
+    {id:'polli',  name:'폴리',    role:'발상 담당', needsKey:false,
+     job:"당신은 회의실의 '발상 담당'입니다. 남들이 잘 안 꺼내는 다른 각도와 아이디어를 내세요. 실현 가능성은 뒤에서 따지니 지금은 새롭게 보세요."}
   ];
 
   var KEY_LS = {gemini:'mr_key_gemini', groq:'mr_key_groq'};
@@ -553,9 +556,10 @@
   }
 
   /* ---------- 전원 소환 ---------- */
-  function promptFor(q){
-    return '당신은 회의실의 한 멤버입니다. 자기 전문 분야 관점에서 한국어로 짧고 또렷하게 답하세요. ' +
-           '군더더기 없이 핵심만, 4문장 이내로.\n\n의제: ' + q;
+  function promptFor(m, q){
+    var job = (m && m.job) ? m.job : '당신은 회의실의 한 멤버입니다.';
+    return job + ' 한국어로 짧고 또렷하게, 군더더기 없이 4문장 이내로 답하세요.' +
+           ' 자기 역할 밖의 일반론은 쓰지 마세요.\n\n의제: ' + q;
   }
 
   function setBusy(on){
@@ -589,12 +593,11 @@
     setBusy(true);
     saveState();
 
-    var prompt = promptFor(q);
     var left = ready.length;
     var done = [];
 
     ready.forEach(function(m){
-      askMember(m, prompt, function(note){ noteSeat(m.id, note); }).then(function(res){
+      askMember(m, promptFor(m, q), function(note){ noteSeat(m.id, note); }).then(function(res){
         // 자리별로 도착하는 대로 채움
         state.answers = state.answers.filter(function(a){ return a.id !== res.id; });
         state.answers.push(res);
@@ -641,7 +644,7 @@
       return '[' + nm + '] ' + String(a.text).slice(0, 700);
     }).join('\n');
 
-    var prompt = '다음은 한 회의의 발언들입니다. 의제: ' + q + '\n\n' + lines +
+    var prompt = '당신은 회의록을 쓰는 서기입니다. 다음은 한 회의의 발언들입니다. 의제: ' + q + '\n\n' + lines +
       '\n\n한국어로 핵심 결론 3줄과, 멤버들이 서로 다르게 본 점 1줄을 써 주세요. 다른 말은 넣지 마세요.';
 
     var box = el('minText');
